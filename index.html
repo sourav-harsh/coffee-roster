@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Roastery: fresh roasted coffee</title>
+<meta name="claude:search" content="Coffee roaster website with a placeholder name. Watch a 3D bean roast as you scroll, compare roast levels, pick coffees, get a brew recipe and draft an order. Checkout is not connected.">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<section class="roast" id="top">
+  <div class="stage">
+    <p class="giant" aria-hidden="true"><span id="giant">GREEN</span></p>
+    <div class="bean-wrap" aria-hidden="true"><canvas id="bean"></canvas><div class="fallback"></div></div>
+    <header>
+      <a class="brand" href="#top">[Your roastery]</a>
+      <nav><a href="#coffees">Shop</a><a href="#roasting">How we roast</a></nav>
+    </header>
+    <div class="intro">
+      <h1>Watch this bean roast.</h1>
+      <p>Scroll to turn up the heat, then pick your coffee.</p>
+      <a class="buy" href="#coffees">Shop beans</a>
+    </div>
+    <div class="roastlog">
+      <p class="note" id="note" aria-live="polite"></p>
+      <svg viewBox="0 0 320 80" preserveAspectRatio="none" role="img" aria-label="Illustrative roast curve: heat over time"><path class="ghost" d="M4 14 C40 70 60 74 90 66 S170 40 210 30 S280 14 316 8"/><path class="live" id="curve" pathLength="1" d="M4 14 C40 70 60 74 90 66 S170 40 210 30 S280 14 316 8"/></svg>
+      <div class="stages" role="group" aria-label="Jump to a roast stage">
+        <button type="button">Green</button><button type="button">Yellow</button><button type="button">Brown</button><button type="button">First crack</button>
+      </div>
+    </div>
+  </div>
+</section>
+<main id="next">
+
+<section class="levels" aria-labelledby="h-levels">
+  <h2 id="h-levels">Where should we stop?</h2>
+  <p class="lead">Pull the bean early and it tastes brighter. Leave it longer and it turns deeper and more bitter.</p>
+  <div class="lineup" role="group" aria-label="Choose a roast level">
+    <button type="button" aria-pressed="false" data-level="light"><img data-bean="light" alt=""><span>Light</span></button>
+    <button type="button" aria-pressed="true" data-level="medium"><img data-bean="medium" alt=""><span>Medium</span></button>
+    <button type="button" aria-pressed="false" data-level="dark"><img data-bean="dark" alt=""><span>Dark</span></button>
+  </div>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+</section>
+
+<section class="coffees" id="coffees" aria-labelledby="h-coffees">
+  <h2 id="h-coffees">Pick your bag.</h2>
+  <p class="lead">Sample range. Swap in your own coffees, origins and prices.</p>
+  <ul id="list"></ul>
+</section>
+
+<section class="roasting" id="roasting" aria-labelledby="h-roasting">
+  <h2 id="h-roasting">From sack to bag.</h2>
+  <p class="lead">Sample wording. Change each step to match how you work.</p>
+  <figure class="f1"><img data-bean="green" alt="A green, unroasted coffee bean"><figcaption><h3>We check the green coffee</h3><p>Each sack is opened, looked over and test roasted before it goes near a full batch.</p></figcaption></figure>
+  <figure class="f2"><img data-bean="light" alt="A lightly roasted coffee bean"><figcaption><h3>We roast and listen</h3><p>Colour, smell and the sound of first crack tell the roaster when to act.</p></figcaption></figure>
+  <figure class="f3"><img data-bean="dark" alt="A dark roasted coffee bean"><figcaption><h3>We cool it fast and date it</h3><p>The beans are cooled straight away so they stop cooking. Then the bag gets its roast date.</p></figcaption></figure>
+</section>
+
+<section class="rest" aria-labelledby="h-rest">
+  <h2 id="h-rest">Give it a few days.</h2>
+  <p class="lead">Fresh beans release gas after roasting. A short rest usually makes a better cup. This is a general guide and varies by coffee.</p>
+  <ol>
+    <li style="--w:1"><b>Days 0 to 3</b><span>Very gassy. Brews can taste uneven.</span></li>
+    <li style="--w:2.4" class="best"><b>Days 4 to 21</b><span>A good window for most coffee.</span></li>
+    <li style="--w:1.4"><b>After 3 weeks</b><span>Still fine to drink, with less aroma over time.</span></li>
+  </ol>
+</section>
+
+<section class="brew" aria-labelledby="h-brew">
+  <div>
+    <h2 id="h-brew">Brew it well.</h2>
+    <div class="methods" role="group" aria-label="Brew method" id="methods"></div>
+    <label for="cups">Cups</label>
+    <input id="cups" type="range" min="1" max="6" value="2">
+    <p class="note2">Starting points only. Adjust to taste.</p>
+  </div>
+  <div class="recipe" aria-live="polite">
+    <p class="dose" id="dose"></p>
+    <p id="recipe"></p>
+    <div class="grind" id="grind" role="img"></div>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="h-faq">
+  <h2 id="h-faq">Before you order</h2>
+  <div>
+    <details><summary>Whole beans or ground?</summary><p>Whole beans stay fresh longer. If you have no grinder, order it ground for your brew method.</p></details>
+    <details><summary>How should I store it?</summary><p>Keep it sealed, away from heat, light and damp. The bag or an airtight jar both work.</p></details>
+    <details><summary>Where do you deliver?</summary><p>[Add your delivery areas, times and charges.]</p></details>
+    <details><summary>Can I pause a repeat order?</summary><p>[Add your pause and cancel rules.]</p></details>
+  </div>
+</section>
+
+<section class="order" id="order" aria-labelledby="h-order">
+  <h2 id="h-order">Your order</h2>
+  <div class="ticket">
+    <ul id="basket"></ul>
+    <fieldset><legend>How often?</legend>
+      <label><input type="radio" name="freq" value="Just once" checked> Just once</label>
+      <label><input type="radio" name="freq" value="Every 2 weeks"> Every 2 weeks</label>
+      <label><input type="radio" name="freq" value="Every month"> Every month</label>
+    </fieldset>
+    <button type="button" class="buy" id="place">Place order</button>
+    <p id="status" aria-live="polite"></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <h2>Come and smell it.</h2>
+  <address>[Street address]<br>[Opening hours]<br>[Email or phone]<br>[Wholesale enquiries]</address>
+  <nav aria-label="Footer"><a href="#top">Back to the top</a><a href="#coffees">Shop</a><a href="#roasting">How we roast</a></nav>
+</footer>
+<a class="tray" href="#order" hidden></a>
+<script type="module" src="/src/shop.js"></script>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
